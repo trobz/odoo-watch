@@ -1,11 +1,819 @@
-<html>
-<body>
-<!-- dumb placeholder for a nicer status page -->
-<a class="twitter-timeline" data-theme="dark" href="https://twitter.com/OdooStatus?ref_src=twsrc%5Etfw">Tweets by OdooStatus</a>
-<script charset="utf-8" src="https://platform.twitter.com/widgets.js"></script>
-<br/>
-    Loading...
-    if you don't see tweets appear, login on X.com first
+<!DOCTYPE html>
 
-  </body>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="//download.odoocdn.com/assets/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
+<link href="status.rss" rel="alternate" title="Odoo Status RSS Feed" type="application/rss+xml"/>
+<title>Odoo Status</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --odoo-purple: #714B67;
+    --odoo-purple-dark: #5B3A53;
+    --odoo-purple-light: #8F6B85;
+    --odoo-purple-wash: #F4EFF3;
+    --odoo-purple-wash-2: #EBE3E9;
+
+    --status-ok: #21B352;
+    --status-ok-bg: #E8F8EE;
+    --status-ok-border: #B8EACA;
+
+    --status-degraded: #F0AD4E;
+    --status-degraded-text: #B87A14;
+    --status-degraded-bg: #FFF6E8;
+    --status-degraded-border: #FCE0A8;
+
+    --status-major: #E24C3F;
+    --status-major-bg: #FDECEB;
+    --status-major-border: #F5C2BE;
+
+    --status-maintenance: #3B82F6;
+    --status-maintenance-bg: #EBF2FE;
+    --status-maintenance-border: #B8D4FE;
+
+    --text-primary: #1E1E1E;
+    --text-secondary: #5C5C5C;
+    --text-muted: #8E8E8E;
+    --bg-page: #FAFAFA;
+    --bg-card: #FFFFFF;
+    --bg-group-header: #F8F8F8;
+    --bg-row-hover: #FCFCFC;
+    --border-light: #E8E8E8;
+    --border-medium: #D4D4D4;
+
+    --radius: 8px;
+    --radius-lg: 12px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,0.08);
+    --transition: 0.2s ease;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --odoo-purple: #714B67;
+      --odoo-purple-dark: #8B6080;
+      --odoo-purple-light: #C69EBC;
+      --odoo-purple-wash: #291E26;
+      --odoo-purple-wash-2: #3D2B38;
+
+      --status-ok: #2ECC71;
+      --status-ok-bg: #122B1D;
+      --status-ok-border: #1E4D33;
+
+      --status-degraded: #F5B041;
+      --status-degraded-text: #F5B041;
+      --status-degraded-bg: #2E2311;
+      --status-degraded-border: #523D1B;
+
+      --status-major: #F06458;
+      --status-major-bg: #311716;
+      --status-major-border: #592624;
+
+      --status-maintenance: #60A5FA;
+      --status-maintenance-bg: #142238;
+      --status-maintenance-border: #213B63;
+
+      --text-primary: #F0F0F4;
+      --text-secondary: #B4B4C2;
+      --text-muted: #828294;
+      --bg-page: #121216;
+      --bg-card: #1B1B21;
+      --bg-group-header: #22222A;
+      --bg-row-hover: #212129;
+      --border-light: #2C2C36;
+      --border-medium: #3E3E4C;
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.28);
+      --shadow-md: 0 2px 10px rgba(0,0,0,0.36);
+      --shadow-lg: 0 4px 18px rgba(0,0,0,0.45);
+    }
+
+    a { color: var(--odoo-purple-light); }
+    .affected-tag { color: var(--odoo-purple-light); }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  a { color: var(--odoo-purple); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .header {
+    background: var(--odoo-purple);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-logo img { height: 28px; display: block; }
+
+  .header-logo span {
+    font-size: 15px;
+    font-weight: 600;
+    opacity: 0.92;
+    letter-spacing: 0.02em;
+    border-left: 1px solid rgba(255,255,255,0.3);
+    padding-left: 12px;
+    margin-left: 2px;
+  }
+
+  .header-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .header-links a {
+    color: rgba(255,255,255,0.88);
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color var(--transition);
+  }
+  .header-links a:hover { color: #fff; text-decoration: none; }
+  .header-links svg { width: 14px; height: 14px; }
+
+  /* ============================================================
+     LAYOUT
+     ============================================================ */
+  .container {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+    flex: 1;
+  }
+
+  .global-status {
+    border-radius: var(--radius-lg);
+    padding: 26px 30px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: var(--shadow-md);
+    animation: fadeSlideIn 0.45s ease;
+  }
+
+  .global-status-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .global-status--ok { background: #21B352; color: #fff; }
+  .global-status--degraded { background: #E0982B; color: #fff; }
+  .global-status--major { background: #E24C3F; color: #fff; }
+  .global-status--maintenance { background: #3B82F6; color: #fff; }
+
+  .global-status-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+  }
+
+  .global-status-icon svg { width: 22px; height: 22px; }
+
+  .global-status-text h1 {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .global-status-text p {
+    font-size: 13px;
+    opacity: 0.92;
+    margin-top: 2px;
+  }
+
+  .global-status-updated {
+    font-size: 11px;
+    opacity: 0.85;
+    text-align: right;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .utc-time[title] {
+    text-decoration: underline dotted rgba(128,128,128,0.45);
+    text-underline-offset: 2px;
+    cursor: help;
+  }
+
+  .global-status .utc-time[title] {
+    text-decoration-color: rgba(255,255,255,0.55);
+  }
+
+  /* ============================================================
+     COMPONENT LIST
+     ============================================================ */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .component-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    margin-bottom: 24px;
+    animation: fadeSlideIn 0.45s ease backwards;
+  }
+
+  .component-card:last-of-type { margin-bottom: 36px; }
+
+  .component-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-light);
+    transition: background var(--transition);
+  }
+  .component-row:last-child { border-bottom: none; }
+  .component-row:hover { background: var(--bg-row-hover); }
+
+  .component-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .component-group-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 11px 20px 10px;
+    background: var(--bg-group-header);
+    border-bottom: 1px solid var(--border-light);
+    letter-spacing: 0.01em;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .status-badge--ok { color: var(--status-ok); background: var(--status-ok-bg); }
+  .status-badge--degraded { color: var(--status-degraded-text); background: var(--status-degraded-bg); }
+  .status-badge--major { color: var(--status-major); background: var(--status-major-bg); }
+  .status-badge--maintenance { color: var(--status-maintenance); background: var(--status-maintenance-bg); }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .status-dot--ok { background: var(--status-ok); }
+  .status-dot--degraded { background: var(--status-degraded); }
+  .status-dot--major { background: var(--status-major); }
+  .status-dot--maintenance { background: var(--status-maintenance); }
+
+  .status-dot--pulse { animation: pulse 2s ease-in-out infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(1.38); }
+  }
+
+  /* ============================================================
+     INCIDENTS & MAINTENANCE
+     ============================================================ */
+  .incidents-section { margin-bottom: 40px; }
+
+  .incidents-section h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-light);
+  }
+
+  .incident-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    animation: fadeSlideIn 0.4s ease backwards;
+  }
+
+  .incident-card--active { border-left: 4px solid var(--status-degraded); }
+  .incident-card--active-major { border-left: 4px solid var(--status-major); }
+  .incident-card--resolved { border-left: 4px solid var(--status-ok); }
+  .incident-card--maintenance { border-left: 4px solid var(--status-maintenance); }
+
+  details.incident-card {
+    padding: 0;
+  }
+
+  details.incident-card > summary.incident-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    user-select: none;
+    transition: background var(--transition);
+  }
+  details.incident-card > summary.incident-summary::-webkit-details-marker { display: none; }
+  details.incident-card > summary.incident-summary:hover { background: var(--bg-row-hover); }
+
+  .incident-summary-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    min-width: 0;
+  }
+
+  .incident-summary-left .incident-affected {
+    margin: 0;
+  }
+
+  .incident-summary-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .incident-chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: transform var(--transition), color var(--transition);
+  }
+
+  details.incident-card[open] > summary.incident-summary .incident-chevron {
+    transform: rotate(180deg);
+    color: var(--text-primary);
+  }
+
+  details.incident-card > .incident-details-body {
+    padding: 14px 24px 20px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .incident-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .incident-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .incident-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .incident-affected {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+  }
+
+  .affected-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--odoo-purple-wash);
+    color: var(--odoo-purple);
+  }
+
+  .incident-timeline { position: relative; }
+
+  .incident-update {
+    position: relative;
+    padding: 0 0 16px 24px;
+    border-left: 2px solid var(--border-light);
+    margin-left: 4px;
+  }
+  .incident-update:last-child { padding-bottom: 0; border-left-color: transparent; }
+
+  .incident-update::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--border-medium);
+    background: var(--bg-card);
+  }
+
+  .incident-update--investigating::before { border-color: var(--status-major); background: var(--status-major-bg); }
+  .incident-update--identified::before { border-color: var(--status-degraded); background: var(--status-degraded-bg); }
+  .incident-update--monitoring::before { border-color: var(--status-maintenance); background: var(--status-maintenance-bg); }
+  .incident-update--resolved::before { border-color: var(--status-ok); background: var(--status-ok-bg); }
+
+  .update-status {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+  }
+
+  .update-status--investigating { color: var(--status-major); }
+  .update-status--identified { color: var(--status-degraded-text); }
+  .update-status--monitoring { color: var(--status-maintenance); }
+  .update-status--resolved { color: var(--status-ok); }
+
+  .update-body {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .update-time {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .incident-day { margin-bottom: 24px; }
+
+  .incident-day-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .maintenance-card {
+    background: var(--status-maintenance-bg);
+    border: 1px solid var(--status-maintenance-border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+
+  .maintenance-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .maintenance-card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--status-maintenance);
+  }
+
+  .maintenance-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .maintenance-time {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  .footer {
+    border-top: 1px solid var(--border-light);
+    padding: 24px 0;
+    text-align: center;
+  }
+
+  .footer-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .footer p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .footer a { font-weight: 500; }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 8px;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 20px 16px 48px; }
+    .global-status { padding: 20px; flex-direction: column; text-align: center; }
+    .global-status-main { flex-direction: column; }
+    .global-status-updated { text-align: center; }
+    .component-row { padding: 12px 14px; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .incident-header { flex-direction: column; }
+    details.incident-card > summary.incident-summary { flex-direction: column; align-items: flex-start; }
+    .incident-summary-right { width: 100%; justify-content: space-between; }
+    .header-links { gap: 12px; }
+  }
+
+</style>
+</head>
+<body>
+<header class="header">
+<div class="header-inner">
+<div class="header-logo">
+<img alt="Odoo" src="https://download.odoocdn.com/assets/logo_oe_white_t.png"/>
+<span>Status</span>
+</div>
+<nav class="header-links">
+<a href="status.rss" title="Subscribe via RSS"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" fill="currentColor" r="1.2"></circle></svg> RSS</a>
+<a href="https://www.odoo.com/help">Support</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="global-status global-status--ok">
+<div class="global-status-main">
+<div class="global-status-icon">
+<svg aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</div>
+<div class="global-status-text">
+<h1>All Systems Operational</h1>
+<p>Everything is running smoothly.</p>
+</div>
+</div>
+</div>
+<div class="section-label">Current Status</div>
+<div class="component-card">
+<div class="component-group-label">Odoo Online (SaaS)</div>
+<div class="component-row">
+<span class="component-name">Odoo.com Website</span>
+<span class="status-badge status-badge--ok"><span class="status-dot status-dot--ok"></span> Operational</span>
+</div>
+<div class="component-row">
+<span class="component-name">Odoo Online Databases</span>
+<span class="status-badge status-badge--ok"><span class="status-dot status-dot--ok"></span> Operational</span>
+</div>
+<div class="component-row">
+<span class="component-name">IAP Services</span>
+<span class="status-badge status-badge--ok"><span class="status-dot status-dot--ok"></span> Operational</span>
+</div>
+</div>
+<div class="component-card">
+<div class="component-group-label">Odoo.sh (PaaS)</div>
+<div class="component-row">
+<span class="component-name">Production Servers</span>
+<span class="status-badge status-badge--ok"><span class="status-dot status-dot--ok"></span> Operational</span>
+</div>
+<div class="component-row">
+<span class="component-name">Build System &amp; Git Integration</span>
+<span class="status-badge status-badge--ok"><span class="status-dot status-dot--ok"></span> Operational</span>
+</div>
+<div class="component-row">
+<span class="component-name">Staging &amp; Development Servers</span>
+<span class="status-badge status-badge--ok"><span class="status-dot status-dot--ok"></span> Operational</span>
+</div>
+</div>
+<section class="incidents-section">
+<h2>Past Events</h2>
+<div class="incident-day">
+<div class="incident-day-label">Dec 2, 2026</div>
+<details class="incident-card incident-card--maintenance" id="maint-20261202183605-c89347">
+<summary class="incident-summary">
+<div class="incident-summary-left">
+<span class="incident-title">Short maintenance for performance</span>
+<div class="incident-affected">
+<span class="affected-tag">Odoo.com Website</span>
+</div>
+</div>
+<div class="incident-summary-right">
+<span class="incident-meta">Duration: 2 min · Completed</span>
+<svg aria-hidden="true" class="incident-chevron" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</div>
+</summary>
+<div class="incident-details-body">
+<div class="incident-timeline">
+<div class="incident-update incident-update--resolved">
+<div class="update-status update-status--resolved">Completed</div>
+<div class="update-body">The maintenance has been completed successfully. All services are back to normal.</div>
+<div class="update-time"><time class="utc-time" datetime="2026-12-02T18:37:45Z">Dec 2, 18:37 UTC</time></div>
+</div>
+<div class="incident-update incident-update--monitoring">
+<div class="update-status update-status--monitoring">In Progress</div>
+<div class="update-body">Scheduled maintenance has started. Affected services are temporarily unavailable.</div>
+<div class="update-time"><time class="utc-time" datetime="2026-12-02T18:36:11Z">Dec 2, 18:36 UTC</time></div>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="incident-day">
+<div class="incident-day-label">Dec 1, 2026</div>
+<details class="incident-card incident-card--maintenance" id="maint-20261130233446-24e91f">
+<summary class="incident-summary">
+<div class="incident-summary-left">
+<span class="incident-title">Odoo.com Upgrade — Global</span>
+<div class="incident-affected">
+<span class="affected-tag">Odoo.com Website</span>
+</div>
+</div>
+<div class="incident-summary-right">
+<span class="incident-meta">Duration: 2h 40m · Completed</span>
+<svg aria-hidden="true" class="incident-chevron" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</div>
+</summary>
+<div class="incident-details-body">
+<div class="incident-timeline">
+<div class="incident-update incident-update--resolved">
+<div class="update-status update-status--resolved">Completed</div>
+<div class="update-body">The maintenance has been completed successfully. All services are back to normal.</div>
+<div class="update-time"><time class="utc-time" datetime="2026-12-01T13:41:14Z">Dec 1, 13:41 UTC</time></div>
+</div>
+<div class="incident-update incident-update--monitoring">
+<div class="update-status update-status--monitoring">In Progress</div>
+<div class="update-body">Scheduled maintenance has started. Affected services are temporarily unavailable.</div>
+<div class="update-time"><time class="utc-time" datetime="2026-12-01T11:00:57Z">Dec 1, 11:00 UTC</time></div>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="incident-day">
+<div class="incident-day-label">Aug 4, 2026</div>
+<details class="incident-card incident-card--maintenance" id="maint-20260804-upgrade">
+<summary class="incident-summary">
+<div class="incident-summary-left">
+<span class="incident-title">Odoo.com Upgrade — Global</span>
+<div class="incident-affected">
+<span class="affected-tag">Odoo.com Website</span>
+</div>
+</div>
+<div class="incident-summary-right">
+<span class="incident-meta">Duration: 2.5h · Completed</span>
+<svg aria-hidden="true" class="incident-chevron" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</div>
+</summary>
+<div class="incident-details-body">
+<div class="incident-timeline">
+<div class="incident-update incident-update--resolved">
+<div class="update-status update-status--resolved">Completed</div>
+<div class="update-body">The upgrade has been completed successfully. All services are back to normal.</div>
+<div class="update-time"><time class="utc-time" datetime="2026-08-04T12:34:00Z">Aug 4, 12:34 UTC</time></div>
+</div>
+<div class="incident-update incident-update--monitoring">
+<div class="update-status update-status--monitoring">In Progress</div>
+<div class="update-body">Scheduled maintenance has started. Affected services are temporarily unavailable.</div>
+<div class="update-time"><time class="utc-time" datetime="2026-08-04T10:02:00Z">Aug 4, 10:02 UTC</time></div>
+</div>
+</div>
+</div>
+</details>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="footer-inner">
+<div class="footer-links">
+<a href="https://www.odoo.com">Odoo.com</a>
+<a href="https://www.odoo.com/help">Support</a>
+<a href="https://www.odoo.com/trust-center">Trust Center</a>
+<a href="https://www.odoo.com/privacy">Privacy Policy</a>
+<a href="https://www.odoo.com/security">Security</a>
+<a href="status.rss">RSS Feed</a>
+</div>
+<p>© 2026 Odoo S.A. · Times displayed in UTC (hover for local time).</p>
+</div>
+</footer>
+<script>
+(function() {
+  document.querySelectorAll('time.utc-time[datetime]').forEach(function(el) {
+    var start = new Date(el.getAttribute('datetime'));
+    if (isNaN(start.getTime())) return;
+    var endAttr = el.getAttribute('data-end');
+    try {
+      var opts = {
+        year: 'numeric', month: 'short', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', timeZoneName: 'short'
+      };
+      if (endAttr) {
+        var end = new Date(endAttr);
+        if (!isNaN(end.getTime())) {
+          var sameDay = start.toDateString() === end.toDateString();
+          var startStr = start.toLocaleString(undefined, {
+            year: 'numeric', month: 'short', day: 'numeric',
+            hour: '2-digit', minute: '2-digit'
+          });
+          var endStr = end.toLocaleString(undefined, sameDay
+            ? { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }
+            : opts
+          );
+          el.setAttribute('title', 'Local time: ' + startStr + ' – ' + endStr);
+          return;
+        }
+      }
+      el.setAttribute('title', 'Local time: ' + start.toLocaleString(undefined, opts));
+    } catch (e) {}
+  });
+
+  function openTargetDetails() {
+    if (!window.location.hash) return;
+    var el = document.getElementById(window.location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  openTargetDetails();
+  window.addEventListener('hashchange', openTargetDetails);
+})();
+</script>
+</body>
 </html>
