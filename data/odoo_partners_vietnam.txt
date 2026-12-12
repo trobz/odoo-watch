@@ -28,7 +28,6 @@ GCT SOLUTION JOINT STOCK COMPANY [Ready] /partners/gct-solution-joint-stock-comp
 HA NOI BRANCH MOR SOFTWARE JSC [Ready] /partners/ha-noi-branch-mor-software-jsc-25645828?country_id=232
 Leap Software Solutions Vietnam [Ready] /partners/leap-software-solutions-vietnam-12363489?country_id=232
 Leonix Vietnam [Ready] /partners/leonix-vietnam-5229856?country_id=232
-MINARA COMPANY LIMITED [Ready] /partners/minara-company-limited-15637257?country_id=232
 PAK ENTITY CO LIMITED [Ready] /partners/pak-entity-co-limited-34649033?country_id=232
 SAOBACDAU TECHNOLOGIES CORPORATION [Ready] /partners/saobacdau-technologies-corporation-4022063?country_id=232
 SGH Asia Ltd [Ready] /partners/sgh-asia-ltd-7991493?country_id=232
