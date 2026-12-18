@@ -15,6 +15,7 @@ from utils import (
 
 SECTION_ANCHOR_PREFIX = "table_of_content_heading"
 ITEM_CLASS = "col-lg-6"
+CARD_BODY_CLASS = "card-body"
 
 HEADING_TITLE_TAGS = ("h3", "h4", "h5", "h6")
 
@@ -47,7 +48,15 @@ ARCHIVED_SNAPSHOT_URL = (
 
 
 def is_item(node: Tag) -> bool:
-    return node.name == "div" and ITEM_CLASS in (node.get("class") or [])
+    """A release-note item: a card body (live page markup since 2026-12), or a
+    bare `div.col-lg-6` column with no card inside (pre-card markup; still
+    parsed so a stray column inside a section fails loudly, not silently)."""
+    if node.name != "div":
+        return False
+    classes = node.get("class") or []
+    if CARD_BODY_CLASS in classes:
+        return True
+    return ITEM_CLASS in classes and node.find("div", class_=CARD_BODY_CLASS) is None
 
 
 def is_title_node(node: Tag) -> bool:
@@ -55,6 +64,9 @@ def is_title_node(node: Tag) -> bool:
         return True
     if node.name != "p":
         return False
+    # Card markup styles the title paragraph with a Bootstrap heading class: `<p class="h4">`.
+    if set(node.get("class") or []) & set(HEADING_TITLE_TAGS):
+        return True
     style = (node.get("style") or "").replace(" ", "")
     if BOLD_STYLE_RE.search(style):
         return True
@@ -87,23 +99,27 @@ def parse_item(item: Tag, where: str) -> tuple[str, str]:
 
 
 def sections(soup: BeautifulSoup, version: str) -> list[dict]:
-    """Return `[{title, anchor, items: [(title, body)]}]` in document order."""
+    """Return `[{title, anchor, items: [(title, body)]}]` in document order; items before the first anchored `h2` are ignored."""
     result: list[dict] = []
     current: dict | None = None
+    seen_anchor = False
     for node in soup.find_all(["h2", "div"]):
         if node.name == "h2":
             anchor = node.get("id") or ""
             if anchor.startswith(SECTION_ANCHOR_PREFIX) and text(node):
                 current = {"title": text(node), "anchor": anchor, "items": []}
                 result.append(current)
+                seen_anchor = True
             else:
                 current = None
             continue
         if not is_item(node):
             continue
         if current is None:
+            if not seen_anchor:
+                continue  # page hero/preamble before the first app section
             raise ReleaseNotesError(
-                f"{version}: item div.{ITEM_CLASS} outside any anchored section"
+                f"{version}: item outside any anchored section (after a non-anchored h2)"
             )
         where = f"{version} / {current['title']}"
         title, body = parse_item(node, where)
