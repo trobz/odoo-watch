@@ -1,0 +1,806 @@
+{
+  "version": "21.0",
+  "source_url": "https://www.odoo.com/odoo-20-1-release-notes",
+  "apps": [
+    {
+      "app": "General",
+      "slug": "general",
+      "file": "general.md",
+      "anchor": "table_of_content_heading_1_1",
+      "item_count": 11,
+      "notes": [
+        {
+          "id": "21.0-general-accessibility-keyboard-navigation",
+          "title": "Accessibility: keyboard navigation"
+        },
+        {
+          "id": "21.0-general-activity-plans",
+          "title": "Activity plans"
+        },
+        {
+          "id": "21.0-general-bar-charts-empty-dates",
+          "title": "Bar charts: empty dates"
+        },
+        {
+          "id": "21.0-general-date-warning-in-list-and-kanban-views",
+          "title": "Date warning in list and Kanban views"
+        },
+        {
+          "id": "21.0-general-formula-preview-for-numeric-fields",
+          "title": "Formula preview for numeric fields"
+        },
+        {
+          "id": "21.0-general-gantt-view-scheduling",
+          "title": "Gantt view scheduling"
+        },
+        {
+          "id": "21.0-general-list-editing",
+          "title": "List editing"
+        },
+        {
+          "id": "21.0-general-mobile-editing",
+          "title": "Mobile editing"
+        },
+        {
+          "id": "21.0-general-pie-charts-multiple-measures",
+          "title": "Pie charts: multiple measures"
+        },
+        {
+          "id": "21.0-general-sticky-pivot-header",
+          "title": "Sticky pivot header"
+        },
+        {
+          "id": "21.0-general-tables-multiple-cell-selection",
+          "title": "Tables: multiple cell selection"
+        }
+      ]
+    },
+    {
+      "app": "Technical",
+      "slug": "technical",
+      "file": "technical.md",
+      "anchor": "table_of_content_heading_1_2",
+      "item_count": 1,
+      "notes": [
+        {
+          "id": "21.0-technical-google-places-api",
+          "title": "Google Places API"
+        }
+      ]
+    },
+    {
+      "app": "Industries",
+      "slug": "industries",
+      "file": "industries.md",
+      "anchor": "table_of_content_heading_1_3",
+      "item_count": 3,
+      "notes": [
+        {
+          "id": "21.0-industries-accounting-firm",
+          "title": "Accounting Firm"
+        },
+        {
+          "id": "21.0-industries-hazardous-product-management-module",
+          "title": "Hazardous Product Management module"
+        },
+        {
+          "id": "21.0-industries-hvac-services",
+          "title": "HVAC Services"
+        }
+      ]
+    },
+    {
+      "app": "Accounting",
+      "slug": "accounting",
+      "file": "accounting.md",
+      "anchor": "table_of_content_heading_1_4",
+      "item_count": 2,
+      "notes": [
+        {
+          "id": "21.0-accounting-perpetual-inventory-valuation",
+          "title": "Perpetual inventory valuation"
+        },
+        {
+          "id": "21.0-accounting-taxable-supply-date",
+          "title": "Taxable supply date"
+        }
+      ]
+    },
+    {
+      "app": "Localizations",
+      "slug": "localizations",
+      "file": "localizations.md",
+      "anchor": "table_of_content_heading_1_5",
+      "item_count": 35,
+      "notes": [
+        {
+          "id": "21.0-localizations-argentina",
+          "title": "Argentina 🇦🇷"
+        },
+        {
+          "id": "21.0-localizations-australia",
+          "title": "Australia 🇦🇺"
+        },
+        {
+          "id": "21.0-localizations-bahrain",
+          "title": "Bahrain 🇧🇭"
+        },
+        {
+          "id": "21.0-localizations-belgium",
+          "title": "Belgium 🇧🇪"
+        },
+        {
+          "id": "21.0-localizations-brazil",
+          "title": "Brazil 🇧🇷"
+        },
+        {
+          "id": "21.0-localizations-canada",
+          "title": "Canada 🇨🇦"
+        },
+        {
+          "id": "21.0-localizations-chile",
+          "title": "Chile 🇨🇱"
+        },
+        {
+          "id": "21.0-localizations-colombia",
+          "title": "Colombia 🇨🇴"
+        },
+        {
+          "id": "21.0-localizations-costa-rica",
+          "title": "Costa Rica 🇨🇷"
+        },
+        {
+          "id": "21.0-localizations-dominican-republic",
+          "title": "Dominican Republic 🇩🇴"
+        },
+        {
+          "id": "21.0-localizations-ecuador",
+          "title": "Ecuador 🇪🇨"
+        },
+        {
+          "id": "21.0-localizations-egypt",
+          "title": "Egypt 🇪🇬"
+        },
+        {
+          "id": "21.0-localizations-georgia",
+          "title": "Georgia 🇬🇪"
+        },
+        {
+          "id": "21.0-localizations-guatemala",
+          "title": "Guatemala 🇬🇹"
+        },
+        {
+          "id": "21.0-localizations-hong-kong",
+          "title": "Hong Kong 🇭🇰"
+        },
+        {
+          "id": "21.0-localizations-india",
+          "title": "India 🇮🇳"
+        },
+        {
+          "id": "21.0-localizations-indonesia",
+          "title": "Indonesia 🇮🇩"
+        },
+        {
+          "id": "21.0-localizations-japan",
+          "title": "Japan 🇯🇵"
+        },
+        {
+          "id": "21.0-localizations-laos",
+          "title": "Laos 🇱🇦"
+        },
+        {
+          "id": "21.0-localizations-lebanon",
+          "title": "Lebanon 🇱🇧"
+        },
+        {
+          "id": "21.0-localizations-luxembourg",
+          "title": "Luxembourg 🇱🇺"
+        },
+        {
+          "id": "21.0-localizations-mexico",
+          "title": "Mexico 🇲🇽"
+        },
+        {
+          "id": "21.0-localizations-norway",
+          "title": "Norway 🇳🇴"
+        },
+        {
+          "id": "21.0-localizations-pakistan",
+          "title": "Pakistan 🇵🇰"
+        },
+        {
+          "id": "21.0-localizations-panama",
+          "title": "Panama 🇵🇦"
+        },
+        {
+          "id": "21.0-localizations-peru",
+          "title": "Peru 🇵🇪"
+        },
+        {
+          "id": "21.0-localizations-saudi-arabia",
+          "title": "Saudi Arabia 🇸🇦"
+        },
+        {
+          "id": "21.0-localizations-switzerland",
+          "title": "Switzerland 🇨🇭"
+        },
+        {
+          "id": "21.0-localizations-thailand",
+          "title": "Thailand 🇹🇭"
+        },
+        {
+          "id": "21.0-localizations-turkiye",
+          "title": "Türkiye 🇹🇷"
+        },
+        {
+          "id": "21.0-localizations-united-arab-emirates",
+          "title": "United Arab Emirates 🇦🇪"
+        },
+        {
+          "id": "21.0-localizations-united-states",
+          "title": "United States 🇺🇸"
+        },
+        {
+          "id": "21.0-localizations-uruguay",
+          "title": "Uruguay 🇺🇾"
+        },
+        {
+          "id": "21.0-localizations-uzbekistan",
+          "title": "Uzbekistan 🇺🇿"
+        },
+        {
+          "id": "21.0-localizations-vietnam",
+          "title": "Vietnam 🇻🇳"
+        }
+      ]
+    },
+    {
+      "app": "AI",
+      "slug": "ai",
+      "file": "ai.md",
+      "anchor": "table_of_content_heading_1_6",
+      "item_count": 1,
+      "notes": [
+        {
+          "id": "21.0-ai-retrieval-augmented-generation",
+          "title": "Retrieval-augmented generation"
+        }
+      ]
+    },
+    {
+      "app": "Appointments",
+      "slug": "appointments",
+      "file": "appointments.md",
+      "anchor": "table_of_content_heading_1_7",
+      "item_count": 3,
+      "notes": [
+        {
+          "id": "21.0-appointments-assign-sales-teams-to-opportunities",
+          "title": "Assign sales teams to opportunities"
+        },
+        {
+          "id": "21.0-appointments-portal-improvements",
+          "title": "Portal improvements"
+        },
+        {
+          "id": "21.0-appointments-simplified-capacity-management",
+          "title": "Simplified capacity management"
+        }
+      ]
+    },
+    {
+      "app": "Appraisals",
+      "slug": "appraisals",
+      "file": "appraisals.md",
+      "anchor": "table_of_content_heading_1_8",
+      "item_count": 1,
+      "notes": [
+        {
+          "id": "21.0-appraisals-print-appraisals",
+          "title": "Print appraisals"
+        }
+      ]
+    },
+    {
+      "app": "Attendances",
+      "slug": "attendances",
+      "file": "attendances.md",
+      "anchor": "table_of_content_heading_1_9",
+      "item_count": 1,
+      "notes": [
+        {
+          "id": "21.0-attendances-geofenced-check-ins",
+          "title": "Geofenced check-ins"
+        }
+      ]
+    },
+    {
+      "app": "Barcode",
+      "slug": "barcode",
+      "file": "barcode.md",
+      "anchor": "table_of_content_heading_1_10",
+      "item_count": 2,
+      "notes": [
+        {
+          "id": "21.0-barcode-access-chatter-from-actions-menu",
+          "title": "Access chatter from actions menu"
+        },
+        {
+          "id": "21.0-barcode-putaway-rules",
+          "title": "Putaway rules"
+        }
+      ]
+    },
+    {
+      "app": "CRM",
+      "slug": "crm",
+      "file": "crm.md",
+      "anchor": "table_of_content_heading_1_11",
+      "item_count": 1,
+      "notes": [
+        {
+          "id": "21.0-crm-quotation-templates",
+          "title": "Quotation templates"
+        }
+      ]
+    },
+    {
+      "app": "Dashboards",
+      "slug": "dashboards",
+      "file": "dashboards.md",
+      "anchor": "table_of_content_heading_1_12",
+      "item_count": 1,
+      "notes": [
+        {
+          "id": "21.0-dashboards-font-selection",
+          "title": "Font selection"
+        }
+      ]
+    },
+    {
+      "app": "eCommerce",
+      "slug": "ecommerce",
+      "file": "ecommerce.md",
+      "anchor": "table_of_content_heading_1_13",
+      "item_count": 4,
+      "notes": [
+        {
+          "id": "21.0-ecommerce-ai-customization",
+          "title": "AI customization"
+        },
+        {
+          "id": "21.0-ecommerce-ai-editing-of-catalog-and-product-pages",
+          "title": "AI editing of catalog and product pages"
+        },
+        {
+          "id": "21.0-ecommerce-label-position-on-forms",
+          "title": "Label position on forms"
+        },
+        {
+          "id": "21.0-ecommerce-quotation-templates",
+          "title": "Quotation templates"
+        }
+      ]
+    },
+    {
+      "app": "Employees",
+      "slug": "employees",
+      "file": "employees.md",
+      "anchor": "table_of_content_heading_1_14",
+      "item_count": 4,
+      "notes": [
+        {
+          "id": "21.0-employees-company-specific-skills-and-goal-templates",
+          "title": "Company-specific skills and goal templates"
+        },
+        {
+          "id": "21.0-employees-departure-activity-plans",
+          "title": "Departure activity plans"
+        },
+        {
+          "id": "21.0-employees-manager-coach-and-approver-history",
+          "title": "Manager, coach, and approver history"
+        },
+        {
+          "id": "21.0-employees-move-employees-to-another-company",
+          "title": "Move employees to another company"
+        }
+      ]
+    },
+    {
+      "app": "Fleet",
+      "slug": "fleet",
+      "file": "fleet.md",
+      "anchor": "table_of_content_heading_1_15",
+      "item_count": 1,
+      "notes": [
+        {
+          "id": "21.0-fleet-simplified-vehicle-stages",
+          "title": "Simplified vehicle stages"
+        }
+      ]
+    },
+    {
+      "app": "Frontdesk",
+      "slug": "frontdesk",
+      "file": "frontdesk.md",
+      "anchor": "table_of_content_heading_1_16",
+      "item_count": 1,
+      "notes": [
+        {
+          "id": "21.0-frontdesk-loyalty-cards",
+          "title": "Loyalty cards"
+        }
+      ]
+    },
+    {
+      "app": "Inventory",
+      "slug": "inventory",
+      "file": "inventory.md",
+      "anchor": "table_of_content_heading_1_17",
+      "item_count": 11,
+      "notes": [
+        {
+          "id": "21.0-inventory-batches-gantt-view",
+          "title": "Batches Gantt view"
+        },
+        {
+          "id": "21.0-inventory-default-putaway-rules",
+          "title": "Default putaway rules"
+        },
+        {
+          "id": "21.0-inventory-delivery-status-on-sales-orders",
+          "title": "Delivery status on sales orders"
+        },
+        {
+          "id": "21.0-inventory-delivery-views",
+          "title": "Delivery views"
+        },
+        {
+          "id": "21.0-inventory-expiration-dates-on-invoices",
+          "title": "Expiration dates on invoices"
+        },
+        {
+          "id": "21.0-inventory-hierarchical-views-of-locations",
+          "title": "Hierarchical views of locations"
+        },
+        {
+          "id": "21.0-inventory-inventory-adjustment-imports",
+          "title": "Inventory adjustment imports"
+        },
+        {
+          "id": "21.0-inventory-planned-transfers",
+          "title": "Planned transfers"
+        },
+        {
+          "id": "21.0-inventory-reordering-rule-snooze",
+          "title": "Reordering rule snooze"
+        },
+        {
+          "id": "21.0-inventory-shipping-weight-and-volume",
+          "title": "Shipping weight and volume"
+        },
+        {
+          "id": "21.0-inventory-sublocations",
+          "title": "Sublocations"
+        }
+      ]
+    },
+    {
+      "app": "Knowledge",
+      "slug": "knowledge",
+      "file": "knowledge.md",
+      "anchor": "table_of_content_heading_1_18",
+      "item_count": 1,
+      "notes": [
+        {
+          "id": "21.0-knowledge-embed-whiteboards",
+          "title": "Embed whiteboards"
+        }
+      ]
+    },
+    {
+      "app": "Manufacturing",
+      "slug": "manufacturing",
+      "file": "manufacturing.md",
+      "anchor": "table_of_content_heading_1_19",
+      "item_count": 2,
+      "notes": [
+        {
+          "id": "21.0-manufacturing-manufacturing-order-forecast-preview",
+          "title": "Manufacturing order forecast preview"
+        },
+        {
+          "id": "21.0-manufacturing-scrap-finished-products",
+          "title": "Scrap finished products"
+        }
+      ]
+    },
+    {
+      "app": "Online Payments",
+      "slug": "online-payments",
+      "file": "online-payments.md",
+      "anchor": "table_of_content_heading_1_20",
+      "item_count": 3,
+      "notes": [
+        {
+          "id": "21.0-online-payments-apple-pay",
+          "title": "Apple Pay"
+        },
+        {
+          "id": "21.0-online-payments-google-pay",
+          "title": "Google Pay"
+        },
+        {
+          "id": "21.0-online-payments-worldline",
+          "title": "Worldline"
+        }
+      ]
+    },
+    {
+      "app": "Payroll",
+      "slug": "payroll",
+      "file": "payroll.md",
+      "anchor": "table_of_content_heading_1_21",
+      "item_count": 9,
+      "notes": [
+        {
+          "id": "21.0-payroll-categories-on-salary-adjustments",
+          "title": "Categories on salary adjustments"
+        },
+        {
+          "id": "21.0-payroll-employees-with-payroll-issues",
+          "title": "Employees with payroll issues"
+        },
+        {
+          "id": "21.0-payroll-offer-generation",
+          "title": "Offer generation"
+        },
+        {
+          "id": "21.0-payroll-pay-run-counters",
+          "title": "Pay run counters"
+        },
+        {
+          "id": "21.0-payroll-payroll-categories",
+          "title": "Payroll categories"
+        },
+        {
+          "id": "21.0-payroll-payslip-inputs-override-computed-lines",
+          "title": "Payslip inputs override computed lines"
+        },
+        {
+          "id": "21.0-payroll-payslip-layout",
+          "title": "Payslip layout"
+        },
+        {
+          "id": "21.0-payroll-premium-pay",
+          "title": "Premium pay"
+        },
+        {
+          "id": "21.0-payroll-salary-rules-negative-amounts",
+          "title": "Salary rules: negative amounts"
+        }
+      ]
+    },
+    {
+      "app": "Phone",
+      "slug": "phone",
+      "file": "phone.md",
+      "anchor": "table_of_content_heading_1_22",
+      "item_count": 2,
+      "notes": [
+        {
+          "id": "21.0-phone-phone-number-transfer-port-in",
+          "title": "Phone number transfer (port-in)"
+        },
+        {
+          "id": "21.0-phone-sms-messages",
+          "title": "SMS messages"
+        }
+      ]
+    },
+    {
+      "app": "Point of Sale",
+      "slug": "point-of-sale",
+      "file": "point-of-sale.md",
+      "anchor": "table_of_content_heading_1_23",
+      "item_count": 2,
+      "notes": [
+        {
+          "id": "21.0-point-of-sale-pay-sales-order-directly-in-pos",
+          "title": "Pay sales order directly in POS"
+        },
+        {
+          "id": "21.0-point-of-sale-refundable-recycling-deposits",
+          "title": "Refundable recycling deposits"
+        }
+      ]
+    },
+    {
+      "app": "Purchase",
+      "slug": "purchase",
+      "file": "purchase.md",
+      "anchor": "table_of_content_heading_1_24",
+      "item_count": 2,
+      "notes": [
+        {
+          "id": "21.0-purchase-replenishment",
+          "title": "Replenishment"
+        },
+        {
+          "id": "21.0-purchase-tags",
+          "title": "Tags"
+        }
+      ]
+    },
+    {
+      "app": "Recruitment",
+      "slug": "recruitment",
+      "file": "recruitment.md",
+      "anchor": "table_of_content_heading_1_25",
+      "item_count": 1,
+      "notes": [
+        {
+          "id": "21.0-recruitment-applicant-matching",
+          "title": "Applicant matching"
+        }
+      ]
+    },
+    {
+      "app": "Sales",
+      "slug": "sales",
+      "file": "sales.md",
+      "anchor": "table_of_content_heading_1_26",
+      "item_count": 3,
+      "notes": [
+        {
+          "id": "21.0-sales-consolidated-settings",
+          "title": "Consolidated settings"
+        },
+        {
+          "id": "21.0-sales-sales-order-currency",
+          "title": "Sales order currency"
+        },
+        {
+          "id": "21.0-sales-quote-builder",
+          "title": "Quote builder"
+        }
+      ]
+    },
+    {
+      "app": "Shop Floor",
+      "slug": "shop-floor",
+      "file": "shop-floor.md",
+      "anchor": "table_of_content_heading_1_27",
+      "item_count": 2,
+      "notes": [
+        {
+          "id": "21.0-shop-floor-mo-actions-only-visible-to-active-employee",
+          "title": "MO actions only visible to active employee"
+        },
+        {
+          "id": "21.0-shop-floor-ux-improvements-for-mos",
+          "title": "UX improvements for MOs"
+        }
+      ]
+    },
+    {
+      "app": "Spreadsheet",
+      "slug": "spreadsheet",
+      "file": "spreadsheet.md",
+      "anchor": "table_of_content_heading_1_28",
+      "item_count": 5,
+      "notes": [
+        {
+          "id": "21.0-spreadsheet-font-selection",
+          "title": "Font selection"
+        },
+        {
+          "id": "21.0-spreadsheet-gauge-charts-cell-references",
+          "title": "Gauge charts: cell references"
+        },
+        {
+          "id": "21.0-spreadsheet-heatmap-charts",
+          "title": "Heatmap charts"
+        },
+        {
+          "id": "21.0-spreadsheet-json-file-replacement",
+          "title": "JSON file replacement"
+        },
+        {
+          "id": "21.0-spreadsheet-resize-rows-and-columns",
+          "title": "Resize rows and columns"
+        }
+      ]
+    },
+    {
+      "app": "Studio",
+      "slug": "studio",
+      "file": "studio.md",
+      "anchor": "table_of_content_heading_1_29",
+      "item_count": 5,
+      "notes": [
+        {
+          "id": "21.0-studio-customize-database-appearance",
+          "title": "Customize database appearance"
+        },
+        {
+          "id": "21.0-studio-pdf-viewer-widget",
+          "title": "PDF viewer widget"
+        },
+        {
+          "id": "21.0-studio-redesigned-interface",
+          "title": "Redesigned interface"
+        },
+        {
+          "id": "21.0-studio-search-view-reordering",
+          "title": "Search view reordering"
+        },
+        {
+          "id": "21.0-studio-stacked-fields",
+          "title": "Stacked fields"
+        }
+      ]
+    },
+    {
+      "app": "Time Off",
+      "slug": "time-off",
+      "file": "time-off.md",
+      "anchor": "table_of_content_heading_1_30",
+      "item_count": 2,
+      "notes": [
+        {
+          "id": "21.0-time-off-accrual-on-anniversary-date",
+          "title": "Accrual on anniversary date"
+        },
+        {
+          "id": "21.0-time-off-allocation-validity-period",
+          "title": "Allocation validity period"
+        }
+      ]
+    },
+    {
+      "app": "Website",
+      "slug": "website",
+      "file": "website.md",
+      "anchor": "table_of_content_heading_1_31",
+      "item_count": 8,
+      "notes": [
+        {
+          "id": "21.0-website-accessible-language-selector",
+          "title": "Accessible language selector"
+        },
+        {
+          "id": "21.0-website-ai-website-assistant-memory",
+          "title": "AI Website Assistant memory"
+        },
+        {
+          "id": "21.0-website-automatic-headers-and-hero-ctas",
+          "title": "Automatic headers and hero CTAs"
+        },
+        {
+          "id": "21.0-website-clickable-masonry-blocks",
+          "title": "Clickable masonry blocks"
+        },
+        {
+          "id": "21.0-website-contrast-checker-in-theme-preview",
+          "title": "Contrast checker in theme preview"
+        },
+        {
+          "id": "21.0-website-improved-performance",
+          "title": "Improved performance"
+        },
+        {
+          "id": "21.0-website-roundness",
+          "title": "Roundness"
+        },
+        {
+          "id": "21.0-website-store-locator-snippet",
+          "title": "Store locator snippet"
+        }
+      ]
+    }
+  ],
+  "item_count": 130
+}
