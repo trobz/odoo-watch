@@ -1,7 +1,7 @@
 A1 Consulting JSC. [Gold] /partners/a1-consulting-jsc-3785380?country_id=232
-Bùi Văn Khỏe [Silver] /partners/bùi-văn-khỏe-10343780?country_id=232
 GLOBAL PSM COMPANY LIMITED [Silver] /partners/global-psm-company-limited-13912953?country_id=232
 Magenest ., JSC [Silver] /partners/magenest-jsc-1716168?country_id=232
+NOS ERP Consulting [Silver] /partners/nos-erp-consulting-10343780?country_id=232
 ORIS SOLUTIONS JOINT STOCK COMPANY [Silver] /partners/oris-solutions-joint-stock-company-11452881?country_id=232
 Portcities Vietnam [Silver] /partners/portcities-vietnam-1613121?country_id=232
 VDX DIGITAL TRANSFORMATION SOLUTIONS COMPANY LIMITED [Silver] /partners/vdx-digital-transformation-solutions-company-limited-15194346?country_id=232
@@ -13,6 +13,7 @@ CÔNG TY CỔ PHẦN CYBERLOTUS [Ready] /partners/công-ty-cổ-phần-cyberlotu
 CÔNG TY CỔ PHẦN CÔNG NGHỆ INMOTION [Ready] /partners/công-ty-cổ-phần-công-nghệ-inmotion-34383148?country_id=232
 Công ty Cổ phần Đầu tư và Công nghệ THG [Ready] /partners/công-ty-cổ-phần-đầu-tư-và-công-nghệ-thg-32223995?country_id=232
 CÔNG TY TNHH AI COFFEE ACADEMY [Ready] /partners/công-ty-tnhh-ai-coffee-academy-1757519?country_id=232
+CÔNG TY TNHH ARIS VIỆT NAM [Ready] /partners/công-ty-tnhh-aris-việt-nam-25061805?country_id=232
 CÔNG TY TNHH BMS TECHNOLOGY [Ready] /partners/công-ty-tnhh-bms-technology-15445191?country_id=232
 CÔNG TY TNHH GAUDIUM [Ready] /partners/công-ty-tnhh-gaudium-22517751?country_id=232
 CÔNG TY TNHH GIẢI PHÁP CÔNG NGHỆ ALLI [Ready] /partners/công-ty-tnhh-giải-pháp-công-nghệ-alli-38250812?country_id=232
